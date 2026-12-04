@@ -1,7 +1,7 @@
-﻿import { test } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequestPost, onRequestGet } from '../functions/api/demo-lead.js';
-const req = (fields, headers = {}) => new Request('https://loopcontrolos.pl/api/demo-lead', {
+const req = (fields, headers = {}, url = 'https://loopcontrolos.pl/api/demo-lead') => new Request(url, {
  method: 'POST', headers: { origin: 'https://loopcontrolos.pl', ...headers },
  body: new URLSearchParams(fields)
 });
@@ -17,6 +17,23 @@ test('rejects missing consent and honeypot', async () => {
 });
 test('rejects foreign origin', async () => {
  assert.equal((await onRequestPost({ request: req(base, { origin: 'https://attacker.example' }), env })).status, 403);
+});
+test('requires a valid Origin header', async () => {
+  const request = req(base);
+  request.headers.delete('Origin');
+  assert.equal((await onRequestPost({ request, env })).status, 403);
+});
+test('accepts the configured preview only when both origins match', async () => {
+  const preview = 'https://preview.example';
+  const previewEnv = { ...env, DEMO_LEADS_ORIGIN: preview };
+  const headers = { origin: preview };
+  assert.equal((await onRequestPost({ request: req(base, headers), env: previewEnv })).status, 403);
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ success: true });
+  try {
+    const request = req(base, headers, preview + '/api/demo-lead');
+    assert.equal((await onRequestPost({ request, env: previewEnv })).status, 201);
+  } finally { globalThis.fetch = originalFetch; }
 });
 test('rejects missing turnstile token', async () => {
  assert.equal((await onRequestPost({ request: req({ ...base, 'cf-turnstile-response': '' }), env })).status, 400);

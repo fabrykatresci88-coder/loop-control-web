@@ -25,7 +25,10 @@ export async function onRequestPost({ request, env }) {
     return json(400, 'Sprawdź dane i zgodę na kontakt.');
   }
   const origin = request.headers.get('origin');
-  if (origin && origin !== 'https://loopcontrolos.pl') return json(403, 'Niedozwolone pochodzenie.');
+  const allowedOrigin = env.DEMO_LEADS_ORIGIN || 'https://loopcontrolos.pl';
+  if (origin !== allowedOrigin || new URL(request.url).origin !== allowedOrigin) {
+    return json(403, 'Niedozwolone pochodzenie.');
+  }
   let verified;
   try {
     const body = new FormData();
