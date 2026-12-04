@@ -1,0 +1,25 @@
+---
+export const prerender = true;
+---
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Test zgłoszenia demo</title>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Test zgłoszenia demo</h1>
+      <p>Ten formularz używa fikcyjnych danych i zapisuje zgłoszenie wyłącznie w bazie testowej.</p>
+      <form method="post" action="/api/demo-lead">
+        <input type="hidden" name="name" value="QA Demo Inbox" />
+        <input type="hidden" name="email" value="demo-inbox@example.invalid" />
+        <label><input type="checkbox" name="demo_contact_consent" value="yes" required /> Potwierdzam wysłanie fikcyjnego zgłoszenia</label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGfhaQGpPOiVq7hr"></div>
+        <button type="submit">Wyślij zgłoszenie testowe</button>
+      </form>
+    </main>
+  </body>
+</html>
