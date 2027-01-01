@@ -12,7 +12,7 @@ const ready = [
   <section class="gate"><div class="sky sky-gate" id="sky" data-gate></div>
     <div class="gate-copy"><h1>Rejestracja jeszcze nie ruszyła</h1><p>Stronę możesz oglądać bez konta. Żeby wypróbować platformę, założysz konto tutaj, gdy te trzy rzeczy będą gotowe.</p>
       <ul class="ready">{ready.map(([name, text, state]) => <li><div><h2>{name}</h2><p>{text}</p></div><span data-state={state}>{state}</span></li>)}</ul>
-      <div class="row"><a class="btn btn-star btn-big" href="mailto:kontakt@loopcontrolos.pl?subject=Start%20rejestracji%20Loop%20Control%20OS">Napisz w sprawie startu</a><a class="btn btn-quiet btn-big" href="https://app.loopcontrolos.pl/auth/login">Mam już konto</a></div></div>
+      <div class="row"><a class="btn btn-star btn-big" href="mailto:kontakt@loopcontrolos.pl?subject=Start%20rejestracji%20Loop%20Control%20OS">Napisz w sprawie startu</a><a class="btn btn-quiet btn-big" href="/auth/login">Mam już konto</a></div></div>
   </section>
   <Fragment slot="scripts"><script is:inline src="/nova.js" defer></script><script is:inline src="/strona.js" defer></script></Fragment>
 </Base>
