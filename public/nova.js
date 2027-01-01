@@ -24,7 +24,7 @@ float o=smoothstep(.96,1.04,d);float g=pow(max(d,1.),-2.5)*(.42+1.5*fl*fl+.5*fin
 col+=o*g*mix(mix(vio,ice,clamp(1.9-d*.7,0.,1.)),gold,e*.5*clamp(2.-d,0.,1.));
 float ray=exp(-abs(u.y)*26.)*exp(-abs(u.x)*.62)+exp(-abs(u.x)*30.)*exp(-abs(u.y)*.95);col+=o*ray*.34*mix(ice,vec3(1.),.35);
 float r=1.+(1.-p)*7.;col+=p*exp(-pow((d-r)*2.6,2.))*mix(ice,gold,.65)*.9+p*p*exp(-d*.75)*gold*.5;
-col*=smoothstep(8.,4.2,d);col=1.-exp(-col*1.5);gl_FragColor=vec4(col,clamp(max(col.r,max(col.g,col.b)),0.,1.));}`;
+col*=1.-smoothstep(2.6,5.3,d);col=1.-exp(-col*1.5);gl_FragColor=vec4(col,clamp(max(col.r,max(col.g,col.b)),0.,1.));}`;
 
   function star(canvas) {
     const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });

@@ -52,3 +52,4 @@ body{font-size:16px}.wrap,.hero,.step,.gate-copy{width:calc(100% - 36px)}.bar{pa
 .gate-copy{padding:310px 0 50px}.sky-gate{height:330px;bottom:auto}}
 @media(max-width:470px){.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}}
+.text{width:min(720px,100% - 36px);margin-inline:auto;padding:130px 0 80px;display:grid;gap:18px}.text h1{font-size:clamp(2rem,4.4vw,3.3rem)}.text h2{font-size:1.5rem;font-stretch:112%;letter-spacing:-.01em;margin-top:22px}.text a{color:var(--ice)}.text ol{margin:0;padding-left:1.3em;color:var(--soft)}.text li{padding:4px 0}.text dl{margin:0}.text dt{font-weight:600;padding-top:14px;border-top:1px solid var(--line)}.text dd{margin:4px 0 14px;color:var(--soft)}
