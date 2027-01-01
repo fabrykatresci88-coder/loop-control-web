@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { operator, address, from, version } from '../operator.mjs';
+---
+<Base title="Polityka prywatności | Loop Control OS" description="Jakie dane przetwarza Loop Control OS, po co, jak długo i jakie masz prawa. Także dane z połączonych kont Google, Facebook, TikTok i LinkedIn." path="/polityka-prywatnosci">
+  <article class="text">
+    <h1>Polityka prywatności</h1>
+    <p>Wersja {version}, obowiązuje od {from}.</p>
+    <h2>Kto odpowiada za dane</h2>
+    <p>Administratorem jest {operator.name}, {operator.form}, {address}. W sprawach danych pisz na <a href={`mailto:${operator.email}`}>{operator.email}</a>.</p>
+    <p>Administrujemy danymi konta: Twoim imieniem, adresem e-mail, nazwą firmy i zapisami bezpieczeństwa. Dane klientów, które sam wpisujesz do aplikacji, należą do Ciebie. Ty jesteś ich administratorem, a my przechowujemy je na Twoje polecenie, na zasadach z <a href="/regulamin#powierzenie">regulaminu</a>.</p>
+    <h2>Jakie dane, po co i na jakiej podstawie</h2>
+    <dl>
+      <dt>Konto</dt><dd>Imię, e-mail, nazwa firmy, rola i zaszyfrowany skrót hasła. Potrzebujemy ich, żeby prowadzić konto i wykonać umowę (art. 6 ust. 1 lit. b RODO).</dd>
+      <dt>Logowanie jednym dotknięciem</dt><dd>Klucz publiczny i nazwa urządzenia. Odcisk palca i obraz twarzy zostają w Twoim urządzeniu i nigdy do nas nie trafiają (art. 6 ust. 1 lit. b).</dd>
+      <dt>Połączone konta</dt><dd>Nazwa i identyfikator konta oraz zaszyfrowany klucz dostępu. Tylko gdy sam połączysz konto (art. 6 ust. 1 lit. b).</dd>
+      <dt>Bezpieczeństwo</dt><dd>Adres IP, czas i adres otwieranej strony oraz informacja, kto, kiedy i w którym module coś zapisał, bez treści. Administrator platformy widzi te zapisy, żeby usuwać błędy. Chronimy w ten sposób aplikację przed nadużyciami (art. 6 ust. 1 lit. f).</dd>
+      <dt>Wiadomość od Ciebie</dt><dd>Adres e-mail i treść, żeby odpowiedzieć (art. 6 ust. 1 lit. b albo f).</dd>
+    </dl>
+    <p>Podanie danych jest dobrowolne, ale bez imienia i adresu e-mail nie założymy konta. Nie wysyłamy reklam. Nie podejmujemy decyzji o Tobie wyłącznie automatycznie.</p>
+    <h2 id="polaczone">Dane z połączonych kont</h2>
+    <p>Po połączeniu konta Facebook, Instagram, TikTok, YouTube albo LinkedIn odczytujemy jego nazwę i identyfikator i pokazujemy je na ekranie Połączone konta. Nie publikujemy niczego w Twoim imieniu i nie czytamy wiadomości.</p>
+    <p>Tych danych nie sprzedajemy, nie używamy do reklam, nie przekazujemy do trenowania sztucznej inteligencji i nie udostępniamy nikomu poza dostawcą serwerów. Nie czytają ich ludzie, chyba że o to poprosisz, wymaga tego bezpieczeństwo albo prawo.</p>
+    <p>Połączenie z YouTube korzysta z usług interfejsu API YouTube. Łącząc kanał, akceptujesz <a href="https://www.youtube.com/t/terms" rel="noopener">warunki korzystania z YouTube</a>. Google opisuje swoje zasady w <a href="https://policies.google.com/privacy" rel="noopener">polityce prywatności Google</a>. Dostęp cofniesz w aplikacji albo w <a href="https://myaccount.google.com/connections" rel="noopener">ustawieniach konta Google</a>.</p>
+    <p lang="en">Loop Control OS's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. We read only the channel name and ID, store the access key encrypted, and delete it as soon as you disconnect the account.</p>
+    <p>Jak odłączyć konto i usunąć dane: <a href="/usuwanie-danych">Połączone konta i usuwanie danych</a>.</p>
+    <h2>Komu przekazujemy dane</h2>
+    <dl>
+      <dt>Google</dt><dd>Serwery i baza danych w regionie europe-west1 (Belgia) oraz wysyłka wiadomości przez Gmail.</dd>
+      <dt>Cloudflare</dt><dd>Strona, ochrona i przekazywanie ruchu do aplikacji.</dd>
+    </dl>
+    <p>Obie firmy działają także poza Europejskim Obszarem Gospodarczym. Jeśli dane tam trafiają, chronią je decyzja Komisji Europejskiej o ramach ochrony danych UE i USA albo standardowe klauzule umowne. Na Twoją prośbę wskażemy, gdzie znaleźć ich treść. Dane możemy też przekazać organom, gdy nakazuje to prawo.</p>
+    <h2>Jak długo</h2>
+    <dl>
+      <dt>Konto i dane w aplikacji</dt><dd>Do usunięcia konta. Po zakończeniu umowy masz 30 dni na pobranie danych, potem je usuwamy.</dd>
+      <dt>Klucz połączonego konta</dt><dd>Do odłączenia konta.</dd>
+      <dt>Zapisy ruchu na serwerze i działań na koncie</dt><dd>30 dni.</dd>
+      <dt>Kopie zapasowe bazy</dt><dd>Siedem ostatnich kopii dziennych oraz dodatkowe kopie robione przed zmianami w aplikacji, najdłużej 90 dni.</dd>
+      <dt>Korespondencja</dt><dd>Do zakończenia sprawy i upływu terminu przedawnienia roszczeń.</dd>
+    </dl>
+    <h2>Twoje prawa</h2>
+    <p>Możesz zażądać dostępu do danych, ich poprawienia, usunięcia, ograniczenia albo przeniesienia. Możesz sprzeciwić się przetwarzaniu, które opieramy na uzasadnionym interesie. Napisz na <a href={`mailto:${operator.email}`}>{operator.email}</a>. Odpowiemy najpóźniej w ciągu miesiąca. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych, <a href="https://uodo.gov.pl" rel="noopener">uodo.gov.pl</a>.</p>
+    <h2>Pliki cookie</h2>
+    <p>Używamy tylko plików niezbędnych: sesji logowania i znaku, że jesteś zalogowany. Wygasają najpóźniej po 12 godzinach. Nie mamy plików reklamowych ani analitycznych, dlatego nie pytamy o zgodę.</p>
+    <h2>Zmiany</h2>
+    <p>O ważnych zmianach napiszemy na Twój adres e-mail, zanim zaczną obowiązywać.</p>
+  </article>
+</Base>
