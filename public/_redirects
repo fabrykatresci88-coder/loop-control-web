@@ -1,2 +1,2 @@
-/login https://app.loopcontrolos.pl/auth/login 302
-/logowanie https://app.loopcontrolos.pl/auth/login 302
+/login /auth/login 302
+/logowanie /auth/login 302

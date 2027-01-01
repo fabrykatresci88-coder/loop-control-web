@@ -9,7 +9,7 @@ for (const width of [320, 360, 390, 432, 768, 1280]) {
       if (path !== '/usuwanie-danych') await expect(page.locator('#sky canvas')).toHaveCount(2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(1);
       await expect(page.locator('.bar a[href="/rejestracja"]')).toBeInViewport({ ratio: 1 });
-      await expect(page.locator('.bar a[href="https://app.loopcontrolos.pl/auth/login"]')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.bar a[href="/auth/login"]')).toBeInViewport({ ratio: 1 });
     }
     expect(errors).toEqual([]);
     await page.close();
