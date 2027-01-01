@@ -1,34 +1,33 @@
-﻿import { test, expect } from '@playwright/test';
-const widths = [320, 360, 390, 432, 768, 1280];
-const views = ['crm', 'sales', 'leads', 'content'];
-for (const width of widths) {
-  test('demo layout at ' + width + 'px', async ({ browser }) => {
+import { test, expect } from '@playwright/test';
+for (const width of [320, 360, 390, 432, 768, 1280]) {
+  test('pages fit and the live star works at ' + width + 'px', async ({ browser }) => {
     const page = await browser.newPage({ viewport: { width, height: 850 } });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto('/');
-    for (const view of views) {
-      await page.locator('[data-view="' + view + '"]').click();
-      const dimensions = await page.evaluate(() => {
-        const table = document.querySelector('.demo-table');
-        const wrap = document.querySelector('.demo-tablewrap');
-        return {
-          documentWidth: document.documentElement.scrollWidth,
-          viewportWidth: window.innerWidth,
-          tableWidth: table.getBoundingClientRect().width,
-          containerWidth: wrap.getBoundingClientRect().width,
-          labels: [...table.querySelectorAll('tbody tr:first-child td')].map(td => td.dataset.label)
-        };
-      });
-      expect(dimensions.documentWidth, view + ': page overflow').toBeLessThanOrEqual(dimensions.viewportWidth + 1);
-      expect(dimensions.tableWidth, view + ': table overflow').toBeLessThanOrEqual(dimensions.containerWidth + 1);
-      expect(dimensions.labels).toHaveLength(3);
-      expect(dimensions.labels.every(Boolean)).toBeTruthy();
+    for (const path of ['/', '/rejestracja']) {
+      await page.goto(path);
+      await expect(page.locator('#sky canvas')).toHaveCount(2);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(1);
+      await expect(page.locator('.bar a[href="/rejestracja"]')).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.bar a[href="https://app.loopcontrolos.pl/auth/login"]')).toBeInViewport({ ratio: 1 });
     }
     expect(errors).toEqual([]);
     await page.close();
   });
 }
+test('a visitor can pull a company back to a sale', async ({ page }) => {
+  await page.goto('/');
+  for (let i = 0; i < 30 && await page.locator('#sold').textContent() === '0'; i++) await page.locator('#call').click();
+  await expect(page.locator('#sold')).not.toHaveText('0');
+});
+test('the calculator uses the same arithmetic as the app', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#a-contacts')).toHaveText('27');
+  await expect(page.locator('#a-meetings')).toHaveText('7');
+  await page.locator('#goal').fill('50000');
+  await expect(page.locator('#a-deals')).toHaveText('20 sprzedaży');
+  await expect(page.locator('#a-meetings')).toHaveText('17');
+});
 test('official contact address is present', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('a[href="mailto:kontakt@loopcontrolos.pl"]')).toHaveCount(1);

@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 test('social preview metadata is consistent', async ({ page }) => {
   await page.goto('/');
   const title = await page.title();
@@ -7,7 +7,7 @@ test('social preview metadata is consistent', async ({ page }) => {
   expect(description?.length).toBeGreaterThan(40);
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content','pl_PL');
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content','Loop Control OS');
-  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content','summary');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content','summary_large_image');
   await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content',title);
   await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content',description);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://loopcontrolos.pl/');
