@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { operator, address, from, version } from '../operator.mjs';
+---
+<Base title="Regulamin | Loop Control OS" description="Zasady korzystania z bezpłatnej wersji próbnej Loop Control OS: konto, dane, połączone konta, reklamacje i zakończenie umowy." path="/regulamin">
+  <article class="text">
+    <h1>Regulamin</h1>
+    <p>Wersja {version}, obowiązuje od {from}. Dotyczy bezpłatnej wersji próbnej. Płatne plany dostaną osobne warunki, zanim je uruchomimy.</p>
+    <h2>Kto prowadzi usługę</h2>
+    <p>Usługę Loop Control OS prowadzi {operator.name}, {operator.form}, {address}, e-mail <a href={`mailto:${operator.email}`}>{operator.email}</a>. Ten sam adres służy do reklamacji i zgłaszania nielegalnych treści, po polsku i po angielsku.</p>
+    <h2>Czym jest usługa</h2>
+    <p>Loop Control OS to aplikacja internetowa do prowadzenia klientów, sprzedaży, zadań, finansów i planu treści w firmie. Zakres dostępnych funkcji widzisz w aplikacji. Usługa nie służy do przechowywania danych o zdrowiu ani do porad prawnych, medycznych i finansowych.</p>
+    <p>Potrzebujesz urządzenia z internetem, aktualnej przeglądarki i działającego adresu e-mail.</p>
+    <h2>Konto i umowa</h2>
+    <ol>
+      <li>Umowa powstaje, gdy potwierdzisz adres e-mail, ustawisz hasło i zaakceptujesz ten regulamin.</li>
+      <li>Okres próbny trwa 7 dni i jest bezpłatny. Nie podajesz karty i nic nie przedłuża się na płatny plan.</li>
+      <li>Musisz mieć ukończone 18 lat. Jeśli zakładasz konto dla firmy, musisz mieć prawo ją reprezentować.</li>
+      <li>Nie udostępniaj hasła. Gdy podejrzewasz, że ktoś używa Twojego konta, od razu napisz.</li>
+    </ol>
+    <h2>Czego nie wolno</h2>
+    <ol>
+      <li>Wprowadzać treści bezprawnych i naruszających cudze prawa.</li>
+      <li>Wysyłać spamu ani używać danych osób, które nie dały do tego podstawy. Publiczny numer telefonu nie jest zgodą na reklamę.</li>
+      <li>Obchodzić zabezpieczeń i wchodzić do danych innych firm.</li>
+    </ol>
+    <p>Przy poważnym naruszeniu możemy ograniczyć konto. Podamy powód, a Ty możesz się odwołać mailem. Odwołanie rozpatrzy człowiek.</p>
+    <h2>Połączone konta</h2>
+    <p>Możesz połączyć konto Facebook, Instagram, TikTok, YouTube albo LinkedIn. Obowiązują Cię wtedy także zasady tej platformy, w tym <a href="https://www.youtube.com/t/terms" rel="noopener">warunki YouTube</a>. Połączenie wyłączysz w każdej chwili. Platforma może zmienić albo zakończyć dostęp niezależnie od nas.</p>
+    <h2>Twoje treści</h2>
+    <p>To, co wpisujesz, pozostaje Twoje. Dajesz nam tylko prawo przechowywać i przetwarzać te treści w zakresie potrzebnym do działania usługi. Nie używamy ich do reklamy ani do trenowania sztucznej inteligencji.</p>
+    <h2 id="powierzenie">Dane Twoich klientów</h2>
+    <p>Jeśli wpisujesz dane osób, jesteś ich administratorem i powierzasz nam ich przetwarzanie na podstawie art. 28 RODO:</p>
+    <ol>
+      <li><strong>Cel i czas:</strong> przechowywanie, porządkowanie i pokazywanie danych w aplikacji, przez czas trwania umowy i 30 dni na ich pobranie.</li>
+      <li><strong>Dane i osoby:</strong> dane kontaktowe, zawodowe i historia współpracy Twoich klientów, kontaktów i współpracowników. Bez danych o zdrowiu, wyrokach i dzieciach.</li>
+      <li><strong>Nasze obowiązki:</strong> działamy tylko na Twoje udokumentowane polecenie, którym jest używanie aplikacji. Zapewniamy poufność osób z dostępem i zabezpieczenia z art. 32 RODO. Pomagamy Ci odpowiadać na żądania osób i wypełniać obowiązki z art. 32–36.</li>
+      <li><strong>Naruszenie:</strong> zawiadomimy Cię bez zbędnej zwłoki, najpóźniej 48 godzin po jego stwierdzeniu.</li>
+      <li><strong>Podwykonawcy:</strong> zgadzasz się na Google i Cloudflare. O nowym uprzedzimy mailem 14 dni wcześniej i możesz się sprzeciwić. Odpowiadamy za nich jak za siebie.</li>
+      <li><strong>Koniec:</strong> po zakończeniu umowy usuwamy dane, a wcześniej możesz je pobrać. Udostępnimy Ci informacje potrzebne do wykazania zgodności i umożliwimy audyt.</li>
+    </ol>
+    <h2>Zakończenie</h2>
+    <p>Możesz zakończyć umowę w każdej chwili, bez podania przyczyny i bez kosztów, pisząc na <a href={`mailto:${operator.email}`}>{operator.email}</a>. Konsument i osoba zawierająca umowę niezwiązaną z zawodowym charakterem jej działalności mogą odstąpić od umowy w ciągu 14 dni od jej zawarcia. Wystarczy mail. My możemy zakończyć bezpłatną usługę z 14-dniowym uprzedzeniem. Dane pobierzesz w aplikacji jeszcze przez 30 dni.</p>
+    <h2>Reklamacje i spory</h2>
+    <p>Opisz problem mailem. Odpowiemy w ciągu 14 dni. Brak odpowiedzi w tym czasie oznacza, że uznajemy reklamację. Jeśli usługa jest niezgodna z umową, doprowadzimy ją do zgodności, a konsument ma też pozostałe prawa z ustawy o prawach konsumenta. Konsument może skorzystać z pomocy rzecznika konsumentów, Inspekcji Handlowej albo podmiotów z wykazu na <a href="https://uokik.gov.pl" rel="noopener">uokik.gov.pl</a>.</p>
+    <h2>Odpowiedzialność</h2>
+    <p>Dbamy o ciągłość usługi, ale w wersji próbnej mogą zdarzyć się przerwy. Wobec przedsiębiorców, dla których umowa ma charakter zawodowy, nie odpowiadamy za utracone korzyści. Nie ogranicza to odpowiedzialności za szkodę wyrządzoną umyślnie ani praw konsumenta.</p>
+    <h2>Zmiany i prawo</h2>
+    <p>O zmianie regulaminu napiszemy co najmniej 14 dni wcześniej i podamy powód: nowe przepisy, nowe funkcje albo bezpieczeństwo. Jeśli się nie zgadzasz, możesz zakończyć umowę. Obowiązuje prawo polskie, a konsument zachowuje ochronę z prawa kraju, w którym mieszka. Dane osobowe opisuje <a href="/polityka-prywatnosci">polityka prywatności</a>.</p>
+  </article>
+</Base>
