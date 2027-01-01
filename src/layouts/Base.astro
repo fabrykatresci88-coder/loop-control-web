@@ -1,0 +1,42 @@
+---
+const { title, description, path = '/', index = true } = Astro.props;
+const url = `https://loopcontrolos.pl${path}`;
+---
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#050a1c" />
+  {!index && <meta name="robots" content="noindex" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:site_name" content="Loop Control OS" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content="https://loopcontrolos.pl/nova-podglad.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <link rel="canonical" href={url} />
+  <link rel="icon" href="/znak.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/saira.woff2" as="font" type="font/woff2" crossorigin />
+  {path === '/' && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Loop Control OS', url, inLanguage: 'pl-PL', description })} />}
+  <script is:inline>['pagereveal', 'pageswap'].forEach(function (n) { addEventListener(n, function (e) { var t = e.viewTransition; if (t) [t.ready, t.finished, t.updateCallbackDone].forEach(function (p) { p && p.catch(function () {}); }); }); });</script>
+  <link rel="stylesheet" href="/strona.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Loop Control OS, strona główna"><img src="/znak.svg" width="34" height="34" alt="" /><span>Loop Control</span></a>
+    <nav aria-label="Nawigacja główna"><a href="/#moduly">Moduły</a><a href="/#kalkulator">Policz miesiąc</a><a href="/#bezpieczenstwo">Bezpieczeństwo</a><a href="/#pytania">Pytania</a></nav>
+    <div class="bar-actions"><a class="btn btn-quiet" href="https://app.loopcontrolos.pl/auth/login">Zaloguj się</a><a class="btn btn-star" href="/rejestracja">Załóż konto</a></div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot"><span>© 2027 Loop Control OS</span><a href="/rejestracja">Kiedy start</a><a href="mailto:kontakt@loopcontrolos.pl">kontakt@loopcontrolos.pl</a></footer>
+  <slot name="scripts" />
+</body>
+</html>
