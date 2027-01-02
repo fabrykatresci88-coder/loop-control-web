@@ -1,7 +1,7 @@
 // One address for the public page and the platform. Pages of the platform are passed to it unchanged;
 // everything else is the static site. "/" is the desktop for a signed-in person and the public page for a guest.
 const PLATFORM = 'https://loop-control-os-56gzbwa67q-ew.a.run.app';
-const AREAS = new Set(['akademia', 'analyzer', 'auth', 'automatyzacje', 'bi', 'compliance', 'content', 'crm', 'dashboard', 'demo', 'finance', 'health', 'kalendarz', 'leads', 'marketing', 'modules', 'operator', 'outreach', 'plan-sprzedazy', 'polaczenia', 'pomoc', 'portal', 'projects', 'raypath', 'sales', 'service-worker.js', 'settings', 'silnik-sprzedazy', 'social', 'static', 'workflow', 'workspace', 'zakupy', 'zaproszenie', 'zespol']);
+const AREAS = new Set(['akademia', 'analyzer', 'auth', 'automatyzacje', 'bi', 'compliance', 'content', 'crm', 'dashboard', 'demo', 'finance', 'health', 'k', 'kalendarz', 'konsultant', 'leads', 'marketing', 'modules', 'operator', 'outreach', 'plan-sprzedazy', 'polaczenia', 'pomoc', 'portal', 'projects', 'raypath', 'rolka', 'sales', 'service-worker.js', 'settings', 'silnik-sprzedazy', 'social', 'static', 'studio', 'workflow', 'workspace', 'zakupy', 'zaproszenie', 'zespol']);
 
 function toPlatform(request, url) {
   const passed = new Request(PLATFORM + url.pathname + url.search, request);
